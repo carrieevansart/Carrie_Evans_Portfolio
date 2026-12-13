@@ -23,6 +23,7 @@ for k,items in [('art',d['artwork']),('research',d['research'])]:
     cards+='<h3 class="gallery-heading">'+e(group)+'</h3>';last=group
   cards+='<article class="item">'+img(x)+'<div class="tag">'+e(x.get('category',''))+'</div><h3>'+e(x['title'])+'</h3>'+paras(x.get('description') or x.get('summary',''))
   if k=='research': cards+='<details><summary>Research overview</summary>'+paras(x.get('details'))+paras(x.get('sources'))+''.join('<figure>'+img(y)+'<figcaption>'+e(y['title'])+'</figcaption></figure>' for y in x.get('gallery',[]))+'</details>'
+  if k=='research' and x.get('url','').startswith('https://'): cards+='<p><a class="btn" href="'+e(x['url'])+'">View published research</a></p>'
   cards+='</article>'
  t=re.sub(r'(<section[^>]*id="'+k+r'"[^>]*>.*?)<div class="cards"></div>',lambda m:m.group(1)+'<div class="cards">'+cards+'</div>',t,count=1,flags=re.S)
 (p/'index.html').write_text(t)
