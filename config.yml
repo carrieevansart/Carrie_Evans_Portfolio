@@ -1,0 +1,112 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/carrie-evans-portfolio
+  branch: main
+media_folder: uploads
+public_folder: /uploads
+collections:
+- name: portfolio
+  label: Portfolio
+  files:
+  - name: content
+    label: Edit website content
+    file: content.json
+    format: json
+    fields:
+    - label: About
+      name: about
+      widget: object
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+      - label: Text
+        name: text
+        widget: text
+    - label: Cv
+      name: cv
+      widget: object
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+      - label: Text
+        name: text
+        widget: text
+      - label: Resume
+        name: resume
+        widget: file
+        required: false
+    - label: Contact
+      name: contact
+      widget: object
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+      - label: Text
+        name: text
+        widget: text
+      - label: Email
+        name: email
+        widget: string
+        required: false
+    - label: Artwork
+      name: artwork
+      widget: list
+      fields:
+      - label: Category
+        name: category
+        widget: string
+        required: false
+      - label: Title
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+        required: false
+      - label: Image
+        name: image
+        widget: image
+        required: false
+      - label: Alt
+        name: alt
+        widget: string
+        required: false
+    - label: Research
+      name: research
+      widget: list
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: string
+      - label: Summary
+        name: summary
+        widget: text
+      - label: Details
+        name: details
+        widget: text
+      - label: Sources
+        name: sources
+        widget: text
+        required: false
+      - label: Image
+        name: image
+        widget: image
+        required: false
+      - label: Alt
+        name: alt
+        widget: string
+        required: false
+      - label: Supporting photographs
+        name: gallery
+        widget: list
+        required: false
+        fields:
+        - {label: Caption, name: title, widget: string}
+        - {label: Image, name: image, widget: image}
+        - {label: Alt text, name: alt, widget: string, required: false}
