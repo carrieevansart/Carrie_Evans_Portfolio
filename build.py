@@ -13,7 +13,6 @@ for k in ['about','cv','contact']:
 for k,items in [('art',d['artwork']),('research',d['research'])]:
  cards=''
  if k=='art':
-  items=items+[dict(x,category='Fine art / Watercolor studies') for x in items if x.get('category')=='Botanical illustration' and 'Watercolor' in x.get('description','')]
   items=sorted(items,key=lambda x: (0 if x.get('category','').startswith('Fine art') else 1,x.get('category','')))
  last=None
  for x in items:
